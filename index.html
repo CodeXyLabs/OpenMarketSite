@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="ru" data-accent="violet">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -13,20 +13,20 @@
 <body>
 <a class="skip-link" href="#download">Перейти к загрузке</a>
 
-<header class="appbar">
+<header class="appbar" id="appbar">
   <div class="appbar__inner">
     <a class="brand" href="#top" aria-label="OpenMarket — на главную">
       <span class="brand__mark" aria-hidden="true"><img src="assets/icon.webp" alt="" width="32" height="32"></span>
       <span class="brand__name">OpenMarket</span>
     </a>
     <nav class="appbar__nav" aria-label="Разделы страницы">
-      <a href="#whats-new">Что нового</a>
-      <a href="#features">Возможности</a>
-      <a href="#screens">Скриншоты</a>
-      <a href="#install">Установка</a>
+      <a href="#whats-new" data-nav="whats-new">Что нового</a>
+      <a href="#features" data-nav="features">Возможности</a>
+      <a href="#screens" data-nav="screens">Скриншоты</a>
+      <a href="#install" data-nav="install">Установка</a>
     </nav>
     <div class="appbar__actions">
-      <button class="icon-button" id="themeToggle" type="button" aria-label="Переключить тему" aria-pressed="false">
+      <button class="icon-button" id="themeToggle" type="button" aria-label="Переключить тему" aria-pressed="false" title="Тема">
         <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path id="themeIcon" d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9Z"/></svg>
       </button>
       <a class="button button--filled button--small" href="assets/openmarket-4.14.apk" download>Скачать</a>
@@ -54,18 +54,27 @@
           <div><dt>Android</dt><dd>8.0+</dd></div>
           <div><dt>Обновлено</dt><dd>3 декабря 2026</dd></div>
         </dl>
+
+        <div class="accent-picker">
+          <span class="accent-picker__title" id="accentLabel">Динамический цвет</span>
+          <div class="accent-picker__row" role="radiogroup" aria-labelledby="accentLabel">
+            <button class="swatch swatch--violet is-selected" type="button" role="radio" aria-checked="true" data-accent="violet" aria-label="Фиолетовый"></button>
+            <button class="swatch swatch--blue" type="button" role="radio" aria-checked="false" data-accent="blue" aria-label="Синий"></button>
+            <button class="swatch swatch--green" type="button" role="radio" aria-checked="false" data-accent="green" aria-label="Зелёный"></button>
+            <button class="swatch swatch--orange" type="button" role="radio" aria-checked="false" data-accent="orange" aria-label="Оранжевый"></button>
+          </div>
+        </div>
       </div>
 
       <div class="hero__device">
-        <div class="phone" aria-hidden="false">
+        <div class="phone">
           <div class="phone__screen">
             <img id="heroShot" src="assets/shot-home.png" alt="Главный экран OpenMarket: поиск, подборки и нижняя панель" width="720" height="1600" decoding="async">
           </div>
         </div>
-        <div class="shot-switcher" role="tablist" aria-label="Экраны приложения">
-          <button class="shot-switcher__item is-active" role="tab" aria-selected="true" data-shot="assets/shot-home.png" data-alt="Главный экран OpenMarket: поиск, подборки и нижняя панель" type="button">Каталог</button>
-
-          <button class="shot-switcher__item" role="tab" aria-selected="false" data-shot="assets/shot-settings.png" data-alt="Настройки оформления: палитра, снег, скорость фона" type="button">Оформление</button>
+        <div class="segmented" role="tablist" aria-label="Экраны приложения">
+          <button class="segmented__item is-active" role="tab" aria-selected="true" data-shot="assets/shot-home.png" data-alt="Главный экран OpenMarket: поиск, подборки и нижняя панель" type="button">Каталог</button>
+          <button class="segmented__item" role="tab" aria-selected="false" data-shot="assets/shot-settings.png" data-alt="Настройки оформления: палитра, снег, скорость фона" type="button">Оформление</button>
         </div>
       </div>
     </div>
@@ -77,27 +86,27 @@
       <p>Сборка 165 от 3 декабря 2026.</p>
     </div>
     <div class="grid grid--changelog">
-      <article class="card card--tonal reveal">
+      <article class="card card--filled reveal">
         <span class="card__kicker">Снег</span>
         <h3>Сугробы на всём интерфейсе</h3>
         <p>Снежинки падают на карточки, тексты, кнопки, переключатели, ползунки и иконки — и остаются лежать на верхнем крае. Стираются пальцем.</p>
       </article>
-      <article class="card card--tonal reveal">
+      <article class="card card--filled reveal">
         <span class="card__kicker">Настройки</span>
         <h3>Количество снега</h3>
         <p>Ползунок от 0 до 100 %: от редких снежинок до густого снегопада. Плотность меняется сразу, без перезапуска.</p>
       </article>
-      <article class="card card--tonal reveal">
+      <article class="card card--filled reveal">
         <span class="card__kicker">Оформление</span>
         <h3>Прозрачные поверхности</h3>
         <p>Карточки, чипы и панели стали полупрозрачными: сквозь них виден живой фон с лентами, а обводки держат контраст.</p>
       </article>
-      <article class="card card--tonal reveal">
+      <article class="card card--filled reveal">
         <span class="card__kicker">Фон</span>
         <h3>Ленты вместо фигур</h3>
         <p>Новый фон повторяет глянцевые фиолетовые, малиновые и оранжевые ленты из референса и плавно плывёт.</p>
       </article>
-      <article class="card card--tonal reveal">
+      <article class="card card--filled reveal">
         <span class="card__kicker">Бренд</span>
         <h3>Новое интро и семь иконок</h3>
         <p>Зимняя заставка при запуске и стили иконки: обычная, тёмная, яркая, золотая, ледяная, неоновая и монохромная.</p>
@@ -111,33 +120,45 @@
       <p>Всё локально на телефоне: без магазина, аккаунтов в облаке и лишних разрешений.</p>
     </div>
     <div class="grid grid--features">
-      <article class="card reveal">
-        <span class="card__icon" aria-hidden="true">⌕</span>
+      <article class="card card--outlined reveal">
+        <span class="card__icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="24" height="24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg>
+        </span>
         <h3>Поиск и фильтры</h3>
         <p>Категории, теги и подкатегории, топ-чарты и история запросов — каталог находится в пару касаний.</p>
       </article>
-      <article class="card reveal">
-        <span class="card__icon" aria-hidden="true">⤓</span>
+      <article class="card card--outlined reveal">
+        <span class="card__icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="24" height="24"><path d="M12 3v11m0 0 4-4m-4 4-4-4M5 20h14"/></svg>
+        </span>
         <h3>Проверка APK</h3>
         <p>Файл скачивается и проверяется перед сохранением в «Загрузки», а не ставится вслепую.</p>
       </article>
-      <article class="card reveal">
-        <span class="card__icon" aria-hidden="true">★</span>
+      <article class="card card--outlined reveal">
+        <span class="card__icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="24" height="24"><path d="m12 3 2.7 5.6 6.1.8-4.4 4.3 1.1 6-5.5-2.9-5.5 2.9 1.1-6L3.2 9.4l6.1-.8Z"/></svg>
+        </span>
         <h3>Мероприятия</h3>
         <p>События с бейджами-призами и мини-играми: гонка, угадай число, викторина и шашки.</p>
       </article>
-      <article class="card reveal">
-        <span class="card__icon" aria-hidden="true">◐</span>
+      <article class="card card--outlined reveal">
+        <span class="card__icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="24" height="24"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17"/></svg>
+        </span>
         <h3>Оформление</h3>
         <p>Палитры, скорость и интенсивность фона, снег, анимации появления и семь вариантов иконки.</p>
       </article>
-      <article class="card reveal">
-        <span class="card__icon" aria-hidden="true">↻</span>
+      <article class="card card--outlined reveal">
+        <span class="card__icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="24" height="24"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v4h-4"/></svg>
+        </span>
         <h3>Обновления</h3>
         <p>Раздел обновлений подсказывает, что уже стоит на телефоне, и предлагает свежую сборку.</p>
       </article>
-      <article class="card reveal">
-        <span class="card__icon" aria-hidden="true">☰</span>
+      <article class="card card--outlined reveal">
+        <span class="card__icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="24" height="24"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
+        </span>
         <h3>Для разработчиков</h3>
         <p>Публикация своих приложений, роли, модерация и журнал действий — в админ-панели.</p>
       </article>
@@ -154,7 +175,6 @@
         <div class="phone phone--small"><div class="phone__screen"><img src="assets/shot-home.png" alt="Главный экран: поиск, карточки приложений и нижняя панель" width="720" height="1600" decoding="async"></div></div>
         <figcaption>Каталог</figcaption>
       </figure>
-
       <figure class="screen">
         <div class="phone phone--small"><div class="phone__screen"><img src="assets/shot-settings.png" alt="Настройки оформления: палитра, снег, скорость фона" width="720" height="1600" decoding="async"></div></div>
         <figcaption>Оформление</figcaption>
@@ -208,36 +228,11 @@
       </div>
       <div class="hash-card__row hash-card__row--meta">
         <span>openmarket-4.14.apk · 8 151 КБ · versionCode 165</span>
-        <button class="button button--outlined button--small" id="copyHash" type="button">Скопировать</button>
+        <button class="button button--outlined button--small" id="copyHash" type="button">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="8" y="8" width="11" height="11" rx="2.5"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>
+          Скопировать
+        </button>
       </div>
-    </div>
-  </section>
-
-  <section class="section" id="faq">
-    <div class="section__head">
-      <h2>Частые вопросы</h2>
-    </div>
-    <div class="faq">
-      <details class="faq__item">
-        <summary>Почему APK не устанавливается?</summary>
-        <p>Чаще всего Android блокирует установку из неизвестного источника. Разрешите установку для браузера в настройках и попробуйте снова. Если раньше стояла сборка с другой подписью, удалите её и установите заново.</p>
-      </details>
-      <details class="faq__item">
-        <summary>Play Protect ругается на файл — это опасно?</summary>
-        <p>Предупреждение появляется для любого приложения вне Google Play. Сверьте SHA-256 с указанным выше и продолжайте, если суммы совпадают.</p>
-      </details>
-      <details class="faq__item">
-        <summary>Куда сохраняется APK при скачивании из приложения?</summary>
-        <p>В системную папку «Загрузки». OpenMarket не устанавливает файлы сам — установку вы подтверждаете вручную.</p>
-      </details>
-      <details class="faq__item">
-        <summary>Нужен ли аккаунт?</summary>
-        <p>Каталог открывается без входа. Аккаунт нужен для избранного, публикации приложений и участия в мероприятиях.</p>
-      </details>
-      <details class="faq__item">
-        <summary>Приложение работает офлайн?</summary>
-        <p>Уже загруженный каталог и установленные приложения доступны без сети. Поиск новых приложений, обновления и мероприятия требуют интернета.</p>
-      </details>
     </div>
   </section>
 
@@ -266,6 +261,32 @@
     <p class="footer__note">© <span id="year">2026</span> OpenMarket. Android и Google Play — товарные знаки Google LLC.</p>
   </div>
 </footer>
+
+<a class="fab" href="assets/openmarket-4.14.apk" download aria-label="Скачать APK 4.14">
+  <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M4 19h16"/></svg>
+  <span>Скачать</span>
+</a>
+
+<nav class="bottom-nav" aria-label="Разделы страницы">
+  <a href="#top" data-nav="top" class="bottom-nav__item is-active">
+    <span class="bottom-nav__indicator"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 11 12 4l8 7v8a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 19Z"/></svg></span>
+    <span class="bottom-nav__label">Главная</span>
+  </a>
+  <a href="#features" data-nav="features" class="bottom-nav__item">
+    <span class="bottom-nav__indicator"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg></span>
+    <span class="bottom-nav__label">Функции</span>
+  </a>
+  <a href="#screens" data-nav="screens" class="bottom-nav__item">
+    <span class="bottom-nav__indicator"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="6" y="3" width="12" height="18" rx="3"/><path d="M10 6h4"/></svg></span>
+    <span class="bottom-nav__label">Экраны</span>
+  </a>
+  <a href="#install" data-nav="install" class="bottom-nav__item">
+    <span class="bottom-nav__indicator"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 4v10m0 0 4-4m-4 4-4-4M5 20h14"/></svg></span>
+    <span class="bottom-nav__label">Установка</span>
+  </a>
+</nav>
+
+<div class="snackbar" id="snackbar" role="status" aria-live="polite">Сумма скопирована</div>
 
 <script src="app.js"></script>
 </body>
