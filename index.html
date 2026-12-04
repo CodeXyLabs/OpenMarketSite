@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>OpenMarket 4.22 — скачать последнюю версию</title>
+<title>OpenMarket 4.23 — скачать последнюю версию</title>
 <meta name="description" content="Последняя версия OpenMarket: каталог приложений и игр с проверкой APK, мероприятиями и оформлением в духе Material You. APK 8,0 МБ, Android 8.0 и новее.">
 <meta name="theme-color" content="#FEF7FF">
 <link rel="icon" href="assets/icon.webp" type="image/webp">
@@ -29,7 +29,7 @@
       <button class="icon-button" id="themeToggle" type="button" aria-label="Переключить тему" aria-pressed="false" title="Тема">
         <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path id="themeIcon" d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9Z"/></svg>
       </button>
-      <a class="button button--filled button--small" href="assets/openmarket-4.22.apk" download>Скачать</a>
+      <a class="button button--filled button--small" href="assets/openmarket-4.23.apk" download>Скачать</a>
     </div>
   </div>
 </header>
@@ -39,13 +39,13 @@
     <div class="hero__glow" aria-hidden="true"></div>
     <div class="hero__grid">
       <div class="hero__copy">
-        <span class="badge">Версия 4.22 · сборка 173</span>
+        <span class="badge">Версия 4.23 · сборка 174</span>
         <h1>Скачайте OpenMarket<br><span class="hero__accent">последней версии</span></h1>
         <p class="hero__lead">Каталог приложений и игр для Android: поиск, проверка APK, мероприятия с мини-играми и оформление, которое живёт вместе с фоном. Один файл — без магазина и подписок.</p>
         <div class="hero__actions" id="download">
-          <a class="button button--filled" href="assets/openmarket-4.22.apk" download>
+          <a class="button button--filled" href="assets/openmarket-4.23.apk" download>
             <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M4 19h16"/></svg>
-            Скачать APK 4.22
+            Скачать APK 4.23
           </a>
           <a class="button button--tonal" href="#install">Как установить</a>
         </div>
@@ -82,39 +82,24 @@
 
   <section class="section" id="whats-new">
     <div class="section__head">
-      <h2>Что нового в 4.22</h2>
-      <p>Сборка 173 от 4 декабря 2026.</p>
+      <h2>Что нового в 4.23</h2>
+      <p>Сборка 174 от 4 декабря 2026.</p>
     </div>
             <div class="grid grid--changelog">
       <article class="card card--filled reveal">
         <span class="card__kicker">Доступ</span>
-        <h3>Вход и публикация снова работают</h3>
-        <p>Обновлён токен GitHub: регистрация, вход, каталог и загрузка приложений больше не отвечают ошибкой 401.</p>
+        <h3>Токен больше не в APK</h3>
+        <p>Ключ доступа не вшивается в сборку: приложение забирает его из защищённого файла на GitHub при первом запуске.</p>
       </article>
       <article class="card card--filled reveal">
-        <span class="card__kicker">Загрузка</span>
-        <h3>Волна доходит до конца</h3>
-        <p>Линия скачивания теперь заполняется полностью и задерживается на 100%, даже если файл пришёл быстрее последнего кадра.</p>
+        <span class="card__kicker">Админ</span>
+        <h3>Публикация токена</h3>
+        <p>В настройках репозитория появилась кнопка «Опубликовать токен для всех»: админ сохраняет ключ, и вход с регистрацией сразу работают у остальных.</p>
       </article>
       <article class="card card--filled reveal">
-        <span class="card__kicker">Отклик</span>
-        <h3>Тактильный отклик</h3>
-        <p>Кнопки, чипы и иконки мягко отзываются вибрацией: короткий тап, подтверждение и долгое нажатие ощущаются по-разному.</p>
-      </article>
-      <article class="card card--filled reveal">
-        <span class="card__kicker">Анимации</span>
-        <h3>Плавные появления</h3>
-        <p>Карточки всплывают с лёгким масштабом, иконка приложения парит, а экраны открываются мягче — как в приложениях Google.</p>
-      </article>
-      <article class="card card--filled reveal">
-        <span class="card__kicker">Секреты</span>
-        <h3>Пасхалки в карточках</h3>
-        <p>Долгое нажатие на иконку приложения открывает его секрет и показывает, сколько секретов уже найдено.</p>
-      </article>
-      <article class="card card--filled reveal">
-        <span class="card__kicker">Сообщество</span>
-        <h3>Форум</h3>
-        <p>Новый раздел в меню: задайте вопрос или напишите сообщение — его увидят все, и любой сможет ответить.</p>
+        <span class="card__kicker">Надёжность</span>
+        <h3>Без пересборки</h3>
+        <p>Если ключ отозван, его можно заменить в приложении — новая версия APK для этого не нужна.</p>
       </article>
     </div>
   </section>
@@ -197,7 +182,7 @@
         <span class="step__num" aria-hidden="true">1</span>
         <div>
           <h3>Скачайте файл</h3>
-          <p>Нажмите «Скачать APK 4.22». Браузер сохранит <code>openmarket-4.22.apk</code> в «Загрузки».</p>
+          <p>Нажмите «Скачать APK 4.23». Браузер сохранит <code>openmarket-4.23.apk</code> в «Загрузки».</p>
         </div>
       </li>
       <li class="step reveal">
@@ -229,10 +214,10 @@
     <div class="hash-card">
       <div class="hash-card__row">
         <span class="hash-card__label">SHA-256</span>
-        <code id="shaValue">1B96AB64F32C5C1AD90A1459C3C272006AA38452B5DD7CF35C92F4763BA0DC4C</code>
+        <code id="shaValue">E622B011E7638F0318CFF0AAACC6068F048A871DEE2EDBAAEE69747CF1F334F1</code>
       </div>
       <div class="hash-card__row hash-card__row--meta">
-        <span>openmarket-4.22.apk · 8 187 КБ · versionCode 173</span>
+        <span>openmarket-4.23.apk · 8 189 КБ · versionCode 174</span>
         <button class="button button--outlined button--small" id="copyHash" type="button">
           <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="8" y="8" width="11" height="11" rx="2.5"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>
           Скопировать
@@ -244,10 +229,10 @@
   <section class="cta">
     <div class="cta__inner">
       <div>
-        <h2>Готовы попробовать 4.22?</h2>
+        <h2>Готовы попробовать 4.23?</h2>
         <p>Один APK, 8,0 МБ. Установка занимает меньше минуты.</p>
       </div>
-      <a class="button button--filled" href="assets/openmarket-4.22.apk" download>Скачать APK 4.22</a>
+      <a class="button button--filled" href="assets/openmarket-4.23.apk" download>Скачать APK 4.23</a>
     </div>
   </section>
 </main>
@@ -267,7 +252,7 @@
   </div>
 </footer>
 
-<a class="fab" href="assets/openmarket-4.22.apk" download aria-label="Скачать APK 4.22">
+<a class="fab" href="assets/openmarket-4.23.apk" download aria-label="Скачать APK 4.23">
   <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M4 19h16"/></svg>
   <span>Скачать</span>
 </a>
