@@ -425,8 +425,9 @@
         link.click();
         setTimeout(function () { URL.revokeObjectURL(link.href); link.remove(); }, 4000);
       });
-    }).catch(function (err) {
-      toast(err.message || "Ошибка загрузки");
+    }).catch(function () {
+      window.open(app.downloadUrl, "_blank", "noopener");
+      toast("Открываю ссылку на скачивание");
     }).then(function () {
       if (btn) { btn.disabled = false; btn.textContent = "⬇ Скачать APK"; }
     });
