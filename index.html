@@ -1,283 +1,122 @@
 <!DOCTYPE html>
-<html lang="ru" data-accent="violet">
+<html lang="ru">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>OpenMarket 4.40 — скачать последнюю версию</title>
-<meta name="description" content="Последняя версия OpenMarket: каталог приложений и игр с проверкой APK, мероприятиями и оформлением в духе Material You. APK 8,0 МБ, Android 8.0 и новее.">
-<meta name="theme-color" content="#FEF7FF">
-<link rel="icon" href="assets/icon.webp" type="image/webp">
-<link rel="stylesheet" href="styles.css?v=3">
-<script>document.documentElement.classList.add("js");</script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OpenMarket — каталог приложений и игр</title>
+  <meta name="description" content="OpenMarket — каталог Android-приложений и игр. Скачивайте, делитесь ссылками и загружайте свои приложения.">
+  <meta name="theme-color" content="#FEF7FF">
+  <link rel="icon" href="assets/icon.webp">
+  <link rel="stylesheet" href="site.css">
 </head>
 <body>
-<a class="skip-link" href="#download">Перейти к загрузке</a>
-
-<header class="appbar" id="appbar">
-  <div class="appbar__inner">
-    <a class="brand" href="#top" aria-label="OpenMarket — на главную">
-      <span class="brand__mark" aria-hidden="true"><img src="assets/icon.webp" alt="" width="32" height="32"></span>
-      <span class="brand__name">OpenMarket</span>
-    </a>
-    <nav class="appbar__nav" aria-label="Разделы страницы">
-      <a href="#whats-new" data-nav="whats-new">Что нового</a>
-      <a href="#features" data-nav="features">Возможности</a>
-      <a href="#screens" data-nav="screens">Скриншоты</a>
-      <a href="#install" data-nav="install">Установка</a>
-    </nav>
-    <div class="appbar__actions">
-      <button class="icon-button" id="themeToggle" type="button" aria-label="Переключить тему" aria-pressed="false" title="Тема">
-        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path id="themeIcon" d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9Z"/></svg>
-      </button>
-      <a class="button button--filled button--small" href="assets/openmarket-4.40.apk" download>Скачать</a>
-    </div>
-  </div>
-</header>
-
-<main id="top">
-  <section class="hero">
-    <div class="hero__glow" aria-hidden="true"></div>
-    <div class="hero__grid">
-      <div class="hero__copy">
-        <span class="badge">Версия 4.40 · сборка 191</span>
-        <h1>Скачайте OpenMarket<br><span class="hero__accent">последней версии</span></h1>
-        <p class="hero__lead">Каталог приложений и игр для Android: поиск, проверка APK, мероприятия с мини-играми и оформление, которое живёт вместе с фоном. Один файл — без магазина и подписок.</p>
-        <div class="hero__actions" id="download">
-          <a class="button button--filled" href="assets/openmarket-4.40.apk" download>
-            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M4 19h16"/></svg>
-            Скачать APK 4.40
-          </a>
-          <a class="button button--tonal" href="#install">Как установить</a>
-        </div>
-        <dl class="hero__meta">
-          <div><dt>Размер</dt><dd>8,0 МБ</dd></div>
-          <div><dt>Android</dt><dd>8.0+</dd></div>
-          <div><dt>Обновлено</dt><dd>4 декабря 2026</dd></div>
-        </dl>
-
-        <div class="accent-picker">
-          <span class="accent-picker__title" id="accentLabel">Динамический цвет</span>
-          <div class="accent-picker__row" role="radiogroup" aria-labelledby="accentLabel">
-            <button class="swatch swatch--violet is-selected" type="button" role="radio" aria-checked="true" data-accent="violet" aria-label="Фиолетовый"></button>
-            <button class="swatch swatch--blue" type="button" role="radio" aria-checked="false" data-accent="blue" aria-label="Синий"></button>
-            <button class="swatch swatch--green" type="button" role="radio" aria-checked="false" data-accent="green" aria-label="Зелёный"></button>
-            <button class="swatch swatch--orange" type="button" role="radio" aria-checked="false" data-accent="orange" aria-label="Оранжевый"></button>
-          </div>
-        </div>
-      </div>
-
-      <div class="hero__device">
-        <div class="phone">
-          <div class="phone__screen">
-            <img id="heroShot" src="assets/shot-home.png" alt="Главный экран OpenMarket: поиск, подборки и нижняя панель" width="720" height="1600" decoding="async">
-          </div>
-        </div>
-        <div class="segmented" role="tablist" aria-label="Экраны приложения">
-          <button class="segmented__item is-active" role="tab" aria-selected="true" data-shot="assets/shot-home.png" data-alt="Главный экран OpenMarket: поиск, подборки и нижняя панель" type="button">Каталог</button>
-          <button class="segmented__item" role="tab" aria-selected="false" data-shot="assets/shot-settings.png" data-alt="Настройки оформления: палитра, снег, скорость фона" type="button">Оформление</button>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section" id="whats-new">
-    <div class="section__head">
-      <h2>Что нового в 4.40</h2>
-      <p>Сборка 191 от 13 декабря 2026.</p>
-    </div>
-            <div class="grid grid--changelog">
-      <article class="card card--filled reveal">
-        <span class="card__kicker">Оформление</span>
-        <h3>Ползунок прозрачности</h3>
-        <p>В «Оформлении» появился регулятор 0–90%: карточки, панели и кнопки меняют прозрачность сразу, без перезапуска.</p>
-      </article>
-      <article class="card card--filled reveal">
-        <span class="card__kicker">Пресеты</span>
-        <h3>Стекло, мягкая, плотная</h3>
-        <p>Три готовых уровня прозрачности одним касанием — 70%, 50% и 20%.</p>
-      </article>
-      <article class="card card--filled reveal">
-        <span class="card__kicker">Текст</span>
-        <h3>Голосовой поиск</h3>
-        <p>В меню каталога появился голосовой поиск: сказанное слово сразу становится запросом, а обложки соседних карточек подгружаются заранее.</p>
-      </article>
-    </div>
-  </section>
-
-  <section class="section" id="features">
-    <div class="section__head">
-      <h2>Что умеет приложение</h2>
-      <p>Всё локально на телефоне: без магазина, аккаунтов в облаке и лишних разрешений.</p>
-    </div>
-    <div class="grid grid--features">
-      <article class="card card--outlined reveal">
-        <span class="card__icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" width="24" height="24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg>
-        </span>
-        <h3>Поиск и фильтры</h3>
-        <p>Категории, теги и подкатегории, топ-чарты и история запросов — каталог находится в пару касаний.</p>
-      </article>
-      <article class="card card--outlined reveal">
-        <span class="card__icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" width="24" height="24"><path d="M12 3v11m0 0 4-4m-4 4-4-4M5 20h14"/></svg>
-        </span>
-        <h3>Проверка APK</h3>
-        <p>Файл скачивается и проверяется перед сохранением в «Загрузки», а не ставится вслепую.</p>
-      </article>
-      <article class="card card--outlined reveal">
-        <span class="card__icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" width="24" height="24"><path d="m12 3 2.7 5.6 6.1.8-4.4 4.3 1.1 6-5.5-2.9-5.5 2.9 1.1-6L3.2 9.4l6.1-.8Z"/></svg>
-        </span>
-        <h3>Мероприятия</h3>
-        <p>События с бейджами-призами и мини-играми: гонка, угадай число, викторина и шашки.</p>
-      </article>
-      <article class="card card--outlined reveal">
-        <span class="card__icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" width="24" height="24"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17"/></svg>
-        </span>
-        <h3>Оформление</h3>
-        <p>Палитры, скорость и интенсивность фона, снег, анимации появления и семь вариантов иконки.</p>
-      </article>
-      <article class="card card--outlined reveal">
-        <span class="card__icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" width="24" height="24"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v4h-4"/></svg>
-        </span>
-        <h3>Обновления</h3>
-        <p>Раздел обновлений подсказывает, что уже стоит на телефоне, и предлагает свежую сборку.</p>
-      </article>
-      <article class="card card--outlined reveal">
-        <span class="card__icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" width="24" height="24"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
-        </span>
-        <h3>Для разработчиков</h3>
-        <p>Публикация своих приложений, роли, модерация и журнал действий — в админ-панели.</p>
-      </article>
-    </div>
-  </section>
-
-  <section class="section" id="screens">
-    <div class="section__head">
-      <h2>Скриншоты</h2>
-      <p>Сняты с работающего приложения.</p>
-    </div>
-    <div class="screens">
-      <figure class="screen">
-        <div class="phone phone--small"><div class="phone__screen"><img src="assets/shot-home.png" alt="Главный экран: поиск, карточки приложений и нижняя панель" width="720" height="1600" decoding="async"></div></div>
-        <figcaption>Каталог</figcaption>
-      </figure>
-      <figure class="screen">
-        <div class="phone phone--small"><div class="phone__screen"><img src="assets/shot-settings.png" alt="Настройки оформления: палитра, снег, скорость фона" width="720" height="1600" decoding="async"></div></div>
-        <figcaption>Оформление</figcaption>
-      </figure>
-    </div>
-  </section>
-
-  <section class="section" id="install">
-    <div class="section__head">
-      <h2>Как установить</h2>
-      <p>Три шага, около минуты. Приложение ставит APK через системный установщик Android.</p>
-    </div>
-    <ol class="steps">
-      <li class="step reveal">
-        <span class="step__num" aria-hidden="true">1</span>
-        <div>
-          <h3>Скачайте файл</h3>
-          <p>Нажмите «Скачать APK 4.40». Браузер сохранит <code>openmarket-4.40.apk</code> в «Загрузки».</p>
-        </div>
-      </li>
-      <li class="step reveal">
-        <span class="step__num" aria-hidden="true">2</span>
-        <div>
-          <h3>Разрешите установку</h3>
-          <p>Откройте файл и разрешите установку из этого источника в настройках браузера или файлового менеджера.</p>
-        </div>
-      </li>
-      <li class="step reveal">
-        <span class="step__num" aria-hidden="true">3</span>
-        <div>
-          <h3>Подтвердите</h3>
-          <p>Play Protect может показать предупреждение для приложений вне Google Play. Выберите «Всё равно установить».</p>
-        </div>
-      </li>
-    </ol>
-    <aside class="notice reveal">
-      <h3>Перед установкой</h3>
-      <p>Приложение не устанавливает APK само — Android всегда спрашивает подтверждение. Обновления поверх прошлых версий сохраняют данные, но при смене подписи потребуется удалить старую сборку. Системные требования: Android 8.0 и новее.</p>
-    </aside>
-  </section>
-
-  <section class="section" id="verify">
-    <div class="section__head">
-      <h2>Проверка файла</h2>
-      <p>Сверьте контрольную сумму после скачивания, чтобы убедиться, что файл не изменился.</p>
-    </div>
-    <div class="hash-card">
-      <div class="hash-card__row">
-        <span class="hash-card__label">SHA-256</span>
-        <code id="shaValue">621A4E3430AB61764B02CB8E75F5C937F809EF0144BC55EC6C676318991D4579</code>
-      </div>
-      <div class="hash-card__row hash-card__row--meta">
-        <span>openmarket-4.40.apk · 8 221 КБ · versionCode 191</span>
-        <button class="button button--outlined button--small" id="copyHash" type="button">
-          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="8" y="8" width="11" height="11" rx="2.5"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>
-          Скопировать
-        </button>
-      </div>
-    </div>
-  </section>
-
-  <section class="cta">
-    <div class="cta__inner">
-      <div>
-        <h2>Готовы попробовать 4.40?</h2>
-        <p>Один APK, 8,0 МБ. Установка занимает меньше минуты.</p>
-      </div>
-      <a class="button button--filled" href="assets/openmarket-4.40.apk" download>Скачать APK 4.40</a>
-    </div>
-  </section>
-</main>
-
-<footer class="footer">
-  <div class="footer__inner">
-    <div class="footer__brand">
-      <img src="assets/icon.webp" alt="" width="28" height="28">
+  <header class="topbar">
+    <a class="brand" href="#top">
+      <span class="brand__logo"><img src="assets/icon.webp" alt=""></span>
       <span>OpenMarket</span>
-    </div>
-    <nav class="footer__nav" aria-label="Ссылки">
-      <a href="https://github.com/CodeXyLabs/OpenMarketSite" rel="noopener">Исходники сайта</a>
-      <a href="#verify">Контрольная сумма</a>
-      <a href="#install">Инструкция</a>
+    </a>
+    <nav class="topnav">
+      <a href="#catalog">Каталог</a>
+      <a href="#upload">Загрузить</a>
+      <a href="#about">О приложении</a>
     </nav>
-    <p class="footer__note">© <span id="year">2026</span> OpenMarket. Android и Google Play — товарные знаки Google LLC.</p>
+    <span class="topbar__spacer"></span>
+    <button class="icon-btn" id="themeToggle" type="button" title="Сменить тему" aria-label="Сменить тему">◐</button>
+    <a class="download-btn" id="downloadLatest" href="assets/openmarket-4.40.apk" download>
+      <span>⬇</span><span id="downloadLabel">Скачать 4.40</span>
+    </a>
+  </header>
+
+  <section class="hero" id="top">
+    <div>
+      <h1><span class="hero__gradient">OpenMarket</span> — приложения и игры</h1>
+      <p>Каталог обновляется из репозитория приложения. Скачайте APK, делитесь ссылками, публикуйте свои сборки.</p>
+    </div>
+    <div class="hero__stats">
+      <div class="stat"><b id="statTotal">—</b><span>приложений</span></div>
+      <div class="stat"><b id="statGames">—</b><span>игр</span></div>
+      <div class="stat"><b id="statApps">—</b><span>приложений</span></div>
+    </div>
+  </section>
+
+  <main>
+    <section id="catalog">
+      <div class="toolbar">
+        <label class="search">
+          <span>🔍</span>
+          <input id="searchInput" type="search" placeholder="Поиск по названию, разработчику, тегам…" autocomplete="off">
+        </label>
+        <select class="control" id="sortSelect" title="Сортировка">
+          <option value="new">Сначала новые</option>
+          <option value="name">По названию</option>
+          <option value="size">По размеру</option>
+          <option value="popular">По скачиваниям</option>
+        </select>
+        <button class="chip" id="favFilter" type="button">★ Избранное</button>
+      </div>
+      <div class="chips" id="categoryChips">
+        <button class="chip is-active" data-cat="all" type="button">Все</button>
+        <button class="chip" data-cat="app" type="button">Приложения</button>
+        <button class="chip" data-cat="game" type="button">Игры</button>
+      </div>
+      <div class="chips" id="tagChips"></div>
+      <div class="grid" id="appGrid"></div>
+      <div class="empty hidden" id="emptyState">Ничего не найдено. Попробуйте другой запрос.</div>
+    </section>
+
+    <section class="admin" id="upload">
+      <h2>Загрузить приложение или игру</h2>
+      <p class="muted">Публикация доступна администраторам OpenMarket. Войдите тем же аккаунтом, что и в приложении — APK уйдёт в релиз репозитория, а карточка появится в каталоге.</p>
+      <div id="loginBox">
+        <div class="form-grid">
+          <label class="field">Email<input class="control" id="adminEmail" type="email" placeholder="admin@openmarket.app"></label>
+          <label class="field">Пароль<input class="control" id="adminPassword" type="password" placeholder="Пароль аккаунта"></label>
+        </div>
+        <div class="form-actions" style="margin-top:12px">
+          <button class="btn btn--primary" id="loginBtn" type="button">Войти</button>
+        </div>
+        <div class="form-msg muted" id="loginMsg"></div>
+      </div>
+      <form id="uploadForm" class="hidden">
+        <div class="form-grid">
+          <label class="field">Название<input class="control" id="appName" required maxlength="80"></label>
+          <label class="field">Разработчик<input class="control" id="appDeveloper" required maxlength="80"></label>
+          <label class="field">Категория
+            <select class="control" id="appCategory">
+              <option value="app">Приложение</option>
+              <option value="game">Игра</option>
+            </select>
+          </label>
+          <label class="field">Теги (через запятую)<input class="control" id="appTags" placeholder="OSINT, Инструменты"></label>
+          <label class="field field--full">Описание<textarea class="control" id="appDescription" rows="3" maxlength="2000"></textarea></label>
+          <label class="field field--full">APK-файл<input class="control" id="appApk" type="file" accept=".apk,application/vnd.android.package-archive" required></label>
+          <label class="field">Иконка<input class="control" id="appIcon" type="file" accept="image/*"></label>
+          <label class="field">Скриншоты (можно несколько)<input class="control" id="appShots" type="file" accept="image/*" multiple></label>
+        </div>
+        <div class="progress hidden" id="uploadProgress"><i></i></div>
+        <div class="form-actions" style="margin-top:12px; display:flex; gap:8px; flex-wrap:wrap">
+          <button class="btn btn--primary" id="uploadBtn" type="submit">Опубликовать</button>
+          <button class="btn" id="logoutBtn" type="button">Выйти</button>
+        </div>
+        <div class="form-msg muted" id="uploadMsg"></div>
+      </form>
+    </section>
+
+    <section class="section" id="about">
+      <h2 style="margin:0 0 8px;font-size:20px">О приложении</h2>
+      <p class="muted" style="line-height:1.6">
+        OpenMarket — каталог Android-приложений и игр без магазина. Приложение читает этот же каталог из репозитория,
+        умеет проверять APK, публиковать сборки, вести форум и мероприятия. Сайт повторяет каталог: поиск, фильтры,
+        карточки, скачивание и ссылки «Поделиться». Кнопка «Скачать» в шапке всегда ведёт на свежую версию приложения.
+      </p>
+    </section>
+  </main>
+
+  <div class="modal-backdrop hidden" id="modalBackdrop">
+    <div class="modal" id="appModal" role="dialog" aria-modal="true"></div>
   </div>
-</footer>
-
-<a class="fab" href="assets/openmarket-4.40.apk" download aria-label="Скачать APK 4.40">
-  <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M4 19h16"/></svg>
-  <span>Скачать</span>
-</a>
-
-<nav class="bottom-nav" aria-label="Разделы страницы">
-  <a href="#top" data-nav="top" class="bottom-nav__item is-active">
-    <span class="bottom-nav__indicator"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 11 12 4l8 7v8a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 19Z"/></svg></span>
-    <span class="bottom-nav__label">Главная</span>
-  </a>
-  <a href="#features" data-nav="features" class="bottom-nav__item">
-    <span class="bottom-nav__indicator"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg></span>
-    <span class="bottom-nav__label">Функции</span>
-  </a>
-  <a href="#screens" data-nav="screens" class="bottom-nav__item">
-    <span class="bottom-nav__indicator"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="6" y="3" width="12" height="18" rx="3"/><path d="M10 6h4"/></svg></span>
-    <span class="bottom-nav__label">Экраны</span>
-  </a>
-  <a href="#install" data-nav="install" class="bottom-nav__item">
-    <span class="bottom-nav__indicator"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 4v10m0 0 4-4m-4 4-4-4M5 20h14"/></svg></span>
-    <span class="bottom-nav__label">Установка</span>
-  </a>
-</nav>
-
-<div class="snackbar" id="snackbar" role="status" aria-live="polite">Сумма скопирована</div>
-
-<script src="app.js?v=3"></script>
+  <div class="toast hidden" id="toast"></div>
+  <footer>OpenMarket · CodeXy Labs · каталог из репозитория приложения</footer>
+  <script src="site.js"></script>
 </body>
 </html>
