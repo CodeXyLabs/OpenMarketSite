@@ -136,6 +136,13 @@
       });
   }
 
+  function loadMedia() {
+    return fetch("assets/apps/media.json", { cache: "no-store" })
+      .then(function (res) { return res.ok ? res.json() : {}; })
+      .catch(function () { return {}; })
+      .then(function (map) { state.media = map || {}; });
+  }
+
   function loadApps() {
     return api("/repos/" + OWNER + "/" + REPO + "/contents/apps.json?ref=" + BRANCH + "&t=" + Date.now())
       .then(function (file) {
@@ -231,19 +238,41 @@
   }
 
   /* ---------- рендер ---------- */
+  function iconSrc(app) {
+    var entry = state.media[app.id];
+    if (entry && entry.icon) return entry.icon;
+    return "";
+  }
+
+  function shotSrcs(app) {
+    var entry = state.media[app.id];
+    if (entry && entry.screenshots && entry.screenshots.length) return entry.screenshots;
+    return app.screenshots || [];
+  }
+
   function iconHtml(app, cls) {
     var letter = esc(String(app.name).slice(0, 1).toUpperCase());
-    var inner = app.iconUrl
-      ? '<img data-asset="' + esc(app.iconUrl) + '" alt="" loading="lazy" onerror="this.remove()"><span>' + letter + '</span>'
-      : '<span>' + letter + '</span>';
+    var local = iconSrc(app);
+    var inner;
+    if (local) {
+      inner = '<img src="' + esc(local) + '" alt="" loading="lazy" onerror="this.remove()"><span>' + letter + '</span>';
+    } else if (app.iconUrl) {
+      inner = '<img data-asset="' + esc(app.iconUrl) + '" alt="" loading="lazy" onerror="this.remove()"><span>' + letter + '</span>';
+    } else {
+      inner = '<span>' + letter + '</span>';
+    }
     return '<div class="' + cls + '">' + inner + '</div>';
   }
 
   function miniCard(app) {
-    return '<button class="mini" type="button" data-open="' + esc(app.id) + '">' +
-      '<div class="mini__icon">' + (app.iconUrl
+    var local = iconSrc(app);
+    var imgTag = local
+      ? '<img src="' + esc(local) + '" alt="" loading="lazy" onerror="this.remove()"><span>' + esc(String(app.name).slice(0, 1).toUpperCase()) + '</span>'
+      : (app.iconUrl
         ? '<img data-asset="' + esc(app.iconUrl) + '" alt="" loading="lazy" onerror="this.remove()"><span>' + esc(String(app.name).slice(0, 1).toUpperCase()) + '</span>'
-        : '<span>' + esc(String(app.name).slice(0, 1).toUpperCase()) + '</span>') + '</div>' +
+        : '<span>' + esc(String(app.name).slice(0, 1).toUpperCase()) + '</span>');
+    return '<button class="mini" type="button" data-open="' + esc(app.id) + '">' +
+      '<div class="mini__icon">' + imgTag + '</div>' +
       '<div class="mini__name">' + esc(app.name) + '</div>' +
       '<div class="mini__sub">' + (isGame(app) ? "Игра" : "Приложение") + '</div>' +
       '</button>';
@@ -356,8 +385,11 @@
       state.history = [id].concat(state.history.filter(function (x) { return x !== id; })).slice(0, 10);
       saveHistory();
     }
-    var shots = (app.screenshots || []).filter(Boolean).map(function (src) {
-      return '<img data-asset="' + esc(src) + '" alt="Скриншот" loading="lazy" onerror="this.remove()">';
+    var shots = shotSrcs(app).filter(Boolean).map(function (src) {
+      var local = src.indexOf("assets/apps/") === 0;
+      return local
+        ? '<img src="' + esc(src) + '" alt="Скриншот" loading="lazy" onerror="this.remove()">'
+        : '<img data-asset="' + esc(src) + '" alt="Скриншот" loading="lazy" onerror="this.remove()">';
     }).join("");
     var tags = (app.tags || []).filter(Boolean).map(function (tag) { return '<span class="badge">' + esc(tag) + '</span>'; }).join("");
     var perms = (app.permissions || []).filter(Boolean).slice(0, 20).map(function (p) {
@@ -380,7 +412,8 @@
         '<button class="iconbtn iconbtn--close" id="modalClose" type="button" aria-label="Закрыть">✕</button>' +
       '</div>' +
       '<div class="modal__actions">' +
-        '<button class="btn btn--filled" id="appDownload" type="button">⬇ Скачать APK</button>' +
+        '<button class="btn btn--filled" id="appDownload" type="button">⬇ Скачать</button>' +
+        '<button class="btn" id="appDownloadApk" type="button">APK-файл</button>' +
         '<button class="btn" id="appShare" type="button">🔗 Поделиться</button>' +
         '<button class="btn" id="appFav" type="button">' + (isFav ? "★ В избранном" : "☆ В избранное") + '</button>' +
       '</div>' +
@@ -394,7 +427,8 @@
     document.body.style.overflow = "hidden";
     hydrateImages(els.modalBody);
     document.getElementById("modalClose").addEventListener("click", closeModal);
-    document.getElementById("appDownload").addEventListener("click", function () { downloadApp(app); });
+    document.getElementById("appDownload").addEventListener("click", function () { openInApp(app); });
+    document.getElementById("appDownloadApk").addEventListener("click", function () { downloadApp(app); });
     document.getElementById("appShare").addEventListener("click", function () { shareApp(app); });
     document.getElementById("appFav").addEventListener("click", function () {
       toggleFavorite(app.id);
@@ -437,6 +471,21 @@
     } else {
       prompt("Скопируйте ссылку:", url);
     }
+  }
+
+  function openInApp(app) {
+    var deep = "openmarket://app/" + encodeURIComponent(app.id);
+    var start = Date.now();
+    var hidden = false;
+    var onHide = function () { hidden = true; };
+    document.addEventListener("visibilitychange", onHide);
+    window.location.href = deep;
+    setTimeout(function () {
+      document.removeEventListener("visibilitychange", onHide);
+      if (!hidden && !document.hidden && Date.now() - start < 2500) {
+        downloadApp(app);
+      }
+    }, 1400);
   }
 
   function downloadApp(app) {
@@ -723,7 +772,7 @@
   }
 
   bind();
-  loadToken().then(loadCatalog).catch(function (err) {
+  loadToken().then(loadMedia).then(loadCatalog).catch(function (err) {
     els.empty.classList.remove("hidden");
     els.empty.textContent = "Не удалось загрузить каталог: " + (err.message || err);
   });
