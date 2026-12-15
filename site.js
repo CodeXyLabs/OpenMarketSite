@@ -414,7 +414,6 @@
       '</div>' +
       '<div class="modal__actions">' +
         '<button class="btn btn--filled" id="appDownload" type="button">⬇ Скачать</button>' +
-        '<button class="btn" id="appDownloadApk" type="button">APK-файл</button>' +
         '<button class="btn" id="appShare" type="button">🔗 Поделиться</button>' +
         '<button class="btn" id="appFav" type="button">' + (isFav ? "★ В избранном" : "☆ В избранное") + '</button>' +
       '</div>' +
@@ -429,7 +428,6 @@
     hydrateImages(els.modalBody);
     document.getElementById("modalClose").addEventListener("click", closeModal);
     document.getElementById("appDownload").addEventListener("click", function () { openInApp(app); });
-    document.getElementById("appDownloadApk").addEventListener("click", function () { downloadApp(app); });
     document.getElementById("appShare").addEventListener("click", function () { shareApp(app); });
     document.getElementById("appFav").addEventListener("click", function () {
       toggleFavorite(app.id);
