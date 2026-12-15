@@ -49,7 +49,8 @@
     viewFavorites: document.getElementById("viewFavorites"),
     viewUpdates: document.getElementById("viewUpdates"),
     viewUpload: document.getElementById("viewUpload"),
-    viewAbout: document.getElementById("viewAbout")
+    viewAbout: document.getElementById("viewAbout"),
+    scroll: document.getElementById("scroll")
   };
 
   var SORTS = [
