@@ -472,8 +472,22 @@
     }
   }
 
+  function latestApkUrl() {
+    var link = document.getElementById("downloadLatest");
+    var href = link ? link.getAttribute("href") : "assets/openmarket-4.49.apk";
+    return new URL(href, location.href).href;
+  }
+
   function openInApp(app) {
     var deep = "openmarket://app/" + encodeURIComponent(app.id);
+    var isAndroid = /Android/i.test(navigator.userAgent || "");
+    if (isAndroid) {
+      var fallback = encodeURIComponent(latestApkUrl());
+      var intent = "intent://app/" + encodeURIComponent(app.id) +
+        "#Intent;scheme=openmarket;package=com.codexy.openmarket;S.browser_fallback_url=" + fallback + ";end";
+      window.location.href = intent;
+      return;
+    }
     var start = Date.now();
     var hidden = false;
     var onHide = function () { hidden = true; };
@@ -482,7 +496,8 @@
     setTimeout(function () {
       document.removeEventListener("visibilitychange", onHide);
       if (!hidden && !document.hidden && Date.now() - start < 2500) {
-        downloadApp(app);
+        window.open(latestApkUrl(), "_blank", "noopener");
+        toast("Установите OpenMarket на телефон, чтобы открыть карточку");
       }
     }, 1400);
   }
