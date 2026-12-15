@@ -474,7 +474,7 @@
 
   function latestApkUrl() {
     var link = document.getElementById("downloadLatest");
-    var href = link ? link.getAttribute("href") : "assets/openmarket-4.49.apk";
+    var href = link ? link.getAttribute("href") : "assets/openmarket-4.50.apk";
     return new URL(href, location.href).href;
   }
 
