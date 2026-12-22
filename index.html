@@ -1,145 +1,104 @@
 <!DOCTYPE html>
-<html lang="ru" data-theme="dark">
+<html lang="ru">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>OpenMarket — каталог приложений и игр</title>
-  <meta name="description" content="OpenMarket — каталог Android-приложений и игр: поиск, подборки, скачивание, ссылки «Поделиться» и загрузка своих сборок.">
+  <title>OpenMarket — скачать приложение</title>
+  <meta name="description" content="OpenMarket — магазин Android-приложений и игр. Скачайте приложение для Android и Windows.">
   <meta name="theme-color" content="#08080B">
   <link rel="icon" type="image/png" href="assets/icon.png">
-  <link rel="stylesheet" href="site.css?v=20261222al">
+  <style>
+    :root { color-scheme: dark; }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      background: #08080B;
+      color: #F2F0FF;
+      font-family: "Segoe UI", "Inter", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+      overflow-x: hidden;
+      line-height: 1.5;
+    }
+    .bg { position: fixed; inset: 0; z-index: -1; overflow: hidden; background: #08080B; }
+    .bg span { position: absolute; border-radius: 50%; filter: blur(90px); opacity: .55; }
+    .bg .b1 { width: 520px; height: 520px; right: -120px; top: -140px; background: #4B2BE6; }
+    .bg .b2 { width: 420px; height: 420px; right: 140px; top: 320px; background: #A22BE0; opacity: .4; }
+    .bg .b3 { width: 460px; height: 460px; left: -160px; bottom: -160px; background: #FF7A45; opacity: .32; }
+    .wrap { max-width: 980px; margin: 0 auto; padding: 22px 18px 48px; }
+    header { display: flex; align-items: center; gap: 12px; padding: 4px 2px 18px; }
+    header img { width: 44px; height: 44px; border-radius: 14px; }
+    header .name { font-size: 20px; font-weight: 700; letter-spacing: -.2px; }
+    header .ver { margin-left: auto; font-size: 13px; color: #B8B4D4; }
+    .hero { border-radius: 28px; overflow: hidden; border: 1px solid #2D2942; background: #111019; box-shadow: 0 24px 60px rgba(0,0,0,.45); }
+    .hero img { display: block; width: 100%; height: auto; }
+    h1 { font-size: clamp(28px, 5vw, 44px); line-height: 1.1; margin: 26px 2px 8px; letter-spacing: -1px; }
+    .lead { color: #CFCBE6; font-size: 17px; margin: 0 2px 20px; max-width: 720px; }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 2px 24px; }
+    .chip { font-size: 13px; font-weight: 600; padding: 7px 13px; border-radius: 999px; background: rgba(75,43,230,.24); border: 1px solid rgba(142,123,255,.45); color: #EDE9FE; }
+    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
+    .card { border-radius: 24px; padding: 20px; background: rgba(22,20,35,.82); border: 1px solid #2D2942; backdrop-filter: blur(16px); }
+    .card h2 { margin: 0 0 4px; font-size: 18px; }
+    .card p { margin: 0 0 14px; font-size: 13px; color: #B8B4D4; }
+    .btn { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; padding: 14px 18px; border-radius: 999px; text-decoration: none; font-weight: 700; font-size: 15px; border: 1px solid transparent; }
+    .btn--primary { background: linear-gradient(90deg, #4B2BE6, #A22BE0 55%, #FF7A45); color: #fff; }
+    .btn--ghost { background: rgba(255,255,255,.05); border-color: #3A3554; color: #F2F0FF; }
+    .meta { margin-top: 10px; font-size: 12px; color: #9D99BC; word-break: break-all; }
+    .info { margin-top: 22px; border-radius: 24px; padding: 22px; background: rgba(22,20,35,.82); border: 1px solid #2D2942; backdrop-filter: blur(16px); }
+    .info h2 { margin: 0 0 12px; font-size: 19px; }
+    .info ul { margin: 0; padding-left: 20px; color: #DDDAF0; font-size: 15px; }
+    .info li { margin-bottom: 8px; }
+    .info .note { margin-top: 14px; font-size: 13px; color: #9D99BC; }
+    footer { text-align: center; margin-top: 26px; font-size: 12px; color: #8E8AB0; }
+  </style>
 </head>
 <body>
-  <div class="backdrop" aria-hidden="true">
-    <span class="blob blob--1"></span>
-    <span class="blob blob--2"></span>
-    <span class="blob blob--3"></span>
-  </div>
-  <div class="garland" aria-hidden="true"></div>
-
-  <div class="app">
-    <header class="topbar">
-      <button class="avatar" id="avatarBtn" type="button" aria-label="Профиль">O</button>
-      <a class="brand" href="#catalog">OpenMarket</a>
-      <button class="iconbtn" id="themeToggle" type="button" aria-label="Сменить тему">◐</button>
-      <a class="iconbtn iconbtn--download" id="downloadLatest" href="assets/openmarket-5.80.apk" download aria-label="Скачать приложение">
-        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 20h14"/></svg>
-      </a>
+  <div class="bg"><span class="b1"></span><span class="b2"></span><span class="b3"></span></div>
+  <div class="wrap">
+    <header>
+      <img src="assets/icon.png" alt="OpenMarket">
+      <div class="name">OpenMarket</div>
+      <div class="ver">Android 5.80 · Windows 2.4.8</div>
     </header>
 
-    <main class="scroll" id="scroll">
-      <p class="hero-sub" id="heroSub">Apps and games: —</p>
+    <div class="hero">
+      <img src="assets/cover-2.4.8.jpg" alt="Обложка обновления OpenMarket: ПК 2.4.8">
+    </div>
 
-      <label class="search" for="searchInput">
-        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-        <input id="searchInput" type="search" placeholder="Поиск приложений" autocomplete="off">
-        <button class="clear hidden" id="clearSearch" type="button" aria-label="Очистить">✕</button>
-      </label>
+    <h1>Обновление 2.4.8 для Windows</h1>
+    <p class="lead">В профиле и на форуме теперь видны градиентные никнеймы, подтверждённые аккаунты, бейджи и аватарки. Друзья и переписка на ПК снова отображаются. Каталог переехал в само приложение — на сайте остались только скачивание и информация.</p>
+    <div class="chips">
+      <span class="chip">ПК 2.4.8</span>
+      <span class="chip">Android 5.80</span>
+      <span class="chip">Material 3</span>
+      <span class="chip">Kotlin Compose Desktop</span>
+    </div>
 
-      <div class="chips-row" id="categoryChips">
-        <button class="chip is-active" data-cat="all" type="button">Все</button>
-        <button class="chip" data-cat="app" type="button">Приложение</button>
-        <button class="chip" data-cat="game" type="button">Игра</button>
+    <div class="cards">
+      <div class="card">
+        <h2>Android</h2>
+        <p>Приложение OpenMarket для Android: каталог приложений и игр, обновления, друзья и чаты.</p>
+        <a class="btn btn--primary" href="assets/openmarket-5.80.apk" download>Скачать APK</a>
+        <div class="meta">Версия 5.80 · сборка 331 · 6 493 669 Б</div>
       </div>
-      <div class="chips-row hidden" id="tagRow"></div>
-
-      <section class="section hidden" id="recentSection">
-        <h2 class="section__title">Недавно просмотренные</h2>
-        <div class="carousel" id="recentRow"></div>
-      </section>
-
-      <section class="section" id="homeHeader">
-        <h2 class="section__title">Новинки</h2>
-        <div class="carousel" id="newRow"></div>
-        <h2 class="section__title" style="margin-top:22px">Популярные</h2>
-        <div class="carousel" id="topRow"></div>
-      </section>
-
-      <div class="list-head">
-        <span class="muted" id="resultCount">—</span>
-        <button class="chip chip--sort" id="sortBtn" type="button">Сортировка ▾</button>
+      <div class="card">
+        <h2>Windows</h2>
+        <p>Нативная версия для ПК (Kotlin Compose Desktop): тот же каталог и те же аккаунты.</p>
+        <a class="btn btn--primary" href="https://github.com/CodeXyLabs/OpenMarketSite/releases/download/windows-native-2.4.8/OpenMarket-Windows-Native-2.4.8-Setup.exe" download>Скачать установщик</a>
+        <div class="meta">Версия 2.4.8 · OpenMarket-Windows-Native-2.4.8-Setup.exe</div>
       </div>
-      <div class="list" id="appList"></div>
-      <div class="empty hidden" id="emptyState">Ничего не найдено. Попробуйте другой запрос.</div>
+    </div>
 
-      <section class="view hidden" id="viewFavorites"></section>
-      <section class="view hidden" id="viewUpdates"></section>
+    <div class="info">
+      <h2>Что нового в 2.4.8</h2>
+      <ul>
+        <li>Градиентные никнеймы, синий значок подтверждения, бейдж и аватарка отображаются в профиле и в OpenForum (посты и ответы).</li>
+        <li>Исправлено отображение друзей и переписки на ПК.</li>
+        <li>Обложка обновления публикуется на сайте после каждого релиза.</li>
+      </ul>
+      <div class="note">После установки приложение само проверяет обновления и показывает новую версию в разделе «Загрузки».</div>
+    </div>
 
-      <section class="view hidden" id="viewUpload">
-        <h2 class="view__title">Загрузить приложение или игру</h2>
-        <p class="muted">Публикация доступна администраторам OpenMarket. Войдите аккаунтом приложения — APK уйдёт в релиз репозитория, а карточка появится в каталоге.</p>
-        <div class="glass admin-box" id="loginBox">
-          <div class="form-grid">
-            <label class="field">Email<input id="adminEmail" type="email" placeholder="admin@openmarket.app" autocomplete="username"></label>
-            <label class="field">Пароль<input id="adminPassword" type="password" autocomplete="current-password"></label>
-          </div>
-          <button class="btn btn--filled" id="loginBtn" type="button">Войти</button>
-          <div class="form-msg muted" id="loginMsg"></div>
-        </div>
-        <form class="glass admin-box hidden" id="uploadForm">
-          <div class="form-grid">
-            <label class="field">Название<input id="appName" required maxlength="80"></label>
-            <label class="field">Разработчик<input id="appDeveloper" required maxlength="80"></label>
-            <label class="field">Категория
-              <select id="appCategory"><option value="app">Приложение</option><option value="game">Игра</option></select>
-            </label>
-            <label class="field">Теги (через запятую)<input id="appTags" placeholder="OSINT, Инструменты"></label>
-            <label class="field field--full">Описание<textarea id="appDescription" rows="3" maxlength="2000"></textarea></label>
-            <label class="field field--full">APK-файл<input id="appApk" type="file" accept=".apk,application/vnd.android.package-archive" required></label>
-            <label class="field">Иконка<input id="appIcon" type="file" accept="image/*"></label>
-            <label class="field">Скриншоты<input id="appShots" type="file" accept="image/*" multiple></label>
-          </div>
-          <div class="progress hidden" id="uploadProgress"><i></i></div>
-          <div class="form-actions">
-            <button class="btn btn--filled" id="uploadBtn" type="submit">Опубликовать</button>
-            <button class="btn" id="logoutBtn" type="button">Выйти</button>
-          </div>
-          <div class="form-msg muted" id="uploadMsg"></div>
-        </form>
-      </section>
-
-      <section class="view hidden" id="viewAbout">
-        <h2 class="view__title">OpenMarket</h2>
-        <p class="muted" style="line-height:1.6">Каталог Android-приложений и игр без магазина. Приложение читает этот же каталог из репозитория, проверяет APK, публикует сборки и ведёт сообщество. Сайт повторяет каталог: поиск, фильтры, подборки, карточки, скачивание и ссылки «Поделиться».</p>
-        <div class="glass about-card">
-          <div><b id="aboutVersion">Версия 5.80</b><br><span class="muted">сборка 331</span></div>
-          <div class="actions">
-            <a class="btn btn--filled" href="assets/openmarket-5.80.apk" download>Скачать APK 5.80</a>
-            <a class="btn" href="https://github.com/CodeXyLabs/OpenMarketSite/releases/download/windows-native-2.4.7/OpenMarket-Windows-Native-2.4.7-Setup.exe" download>Скачать Windows 2.4.7</a>
-          </div>
-        </div>
-        <p class="muted" style="line-height:1.6">Нативная Windows-версия OpenMarket (Kotlin Compose Desktop, без Electron) повторяет мобильное приложение: Android-приложения доступны для просмотра, а программы для Windows (.exe) можно скачивать и устанавливать из отдельного каталога. В версии 2.4.7 — Material Expressive: связная группа кнопок с плавным индикатором выбора, morph-чипы с изменением формы при нажатии, пружинные анимации, морфящий загрузчик, переходы между разделами и шапка с приветствием и датой, которая сворачивается при прокрутке; в Android 5.80 — такая же шапка с приветствием и датой и пружинные анимации нажатий кнопок и чипов по всему приложению.</p>
-      </section>
-    </main>
-
-    <nav class="dock" id="dock" aria-label="Навигация">
-      <button class="dock__item is-active" data-view="catalog" type="button">
-        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="6" height="6" rx="1.5"/><rect x="14" y="4" width="6" height="6" rx="1.5"/><rect x="4" y="14" width="6" height="6" rx="1.5"/><rect x="14" y="14" width="6" height="6" rx="1.5"/></svg>
-        <span>Каталог</span>
-      </button>
-      <button class="dock__item" data-view="favorites" type="button">
-        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9L12 3Z"/></svg>
-        <span>Избранное</span>
-      </button>
-      <button class="dock__item" data-view="updates" type="button">
-        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 12a8 8 0 1 1-2.3-5.7M20 4v4h-4"/></svg>
-        <span>Обновления</span>
-      </button>
-      <button class="dock__item" data-view="upload" type="button">
-        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 16V4m0 0 4 4m-4-4L8 8M5 20h14"/></svg>
-        <span>Загрузить</span>
-      </button>
-      <button class="dock__item" data-view="about" type="button">
-        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 5-6 8-6s6.5 2 8 6"/></svg>
-        <span>Профиль</span>
-      </button>
-    </nav>
+    <footer>OpenMarket · CodeXy Labs</footer>
   </div>
-
-  <div class="modal-backdrop hidden" id="modalBackdrop">
-    <div class="modal" id="appModal" role="dialog" aria-modal="true"></div>
-  </div>
-  <div class="toast hidden" id="toast"></div>
-  <script src="site.js?v=20261222al"></script>
 </body>
 </html>
