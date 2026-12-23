@@ -3,102 +3,357 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>OpenMarket — скачать приложение</title>
-  <meta name="description" content="OpenMarket — магазин Android-приложений и игр. Скачайте приложение для Android и Windows.">
+  <title>OpenMarket — магазин приложений для Android и Windows</title>
+  <meta name="description" content="OpenMarket — лёгкий магазин приложений и игр для Android и Windows: каталог, друзья и чаты, OpenForum, события. Скачайте последнюю версию.">
   <meta name="theme-color" content="#08080B">
   <link rel="icon" type="image/png" href="assets/icon.png">
   <style>
-    :root { color-scheme: dark; }
-    * { box-sizing: border-box; }
+    :root {
+      color-scheme: dark;
+      --primary: #C9B6FF;
+      --on-primary: #22124A;
+      --primary-container: #3B2C6E;
+      --on-primary-container: #E9DEFF;
+      --secondary-container: #1F3D52;
+      --on-secondary-container: #D6EEFF;
+      --surface: #08080B;
+      --on-surface: #F3F0F7;
+      --on-surface-variant: #A9A4B8;
+      --outline-variant: #3A3547;
+      --glass: rgba(22, 22, 28, .55);
+      --glass-strong: rgba(22, 22, 28, .78);
+      --glass-field: rgba(30, 29, 38, .55);
+      --glass-stroke: rgba(255, 255, 255, .09);
+      --brand-a: #4B2BE6;
+      --brand-b: #A22BE0;
+      --brand-c: #FF7A45;
+      --radius-card: 24px;
+      --radius-pill: 999px;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html { scroll-behavior: smooth; }
     html, body { margin: 0; padding: 0; }
     body {
-      min-height: 100vh;
-      background: #08080B;
-      color: #F2F0FF;
-      font-family: "Segoe UI", "Inter", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
-      overflow-x: hidden;
+      background: var(--surface);
+      color: var(--on-surface);
+      font-family: "Segoe UI", Roboto, system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
       line-height: 1.5;
+      overflow-x: hidden;
+      min-height: 100vh;
     }
-    .bg { position: fixed; inset: 0; z-index: -1; overflow: hidden; background: #08080B; }
-    .bg span { position: absolute; border-radius: 50%; filter: blur(90px); opacity: .55; }
-    .bg .b1 { width: 520px; height: 520px; right: -120px; top: -140px; background: #4B2BE6; }
-    .bg .b2 { width: 420px; height: 420px; right: 140px; top: 320px; background: #A22BE0; opacity: .4; }
-    .bg .b3 { width: 460px; height: 460px; left: -160px; bottom: -160px; background: #FF7A45; opacity: .32; }
-    .wrap { max-width: 980px; margin: 0 auto; padding: 22px 18px 48px; }
-    header { display: flex; align-items: center; gap: 12px; padding: 4px 2px 18px; }
-    header img { width: 44px; height: 44px; border-radius: 14px; }
-    header .name { font-size: 20px; font-weight: 700; letter-spacing: -.2px; }
-    header .ver { margin-left: auto; font-size: 13px; color: #B8B4D4; }
-    .hero { border-radius: 28px; overflow: hidden; border: 1px solid #2D2942; background: #111019; box-shadow: 0 24px 60px rgba(0,0,0,.45); }
-    .hero img { display: block; width: 100%; height: auto; }
-    h1 { font-size: clamp(28px, 5vw, 44px); line-height: 1.1; margin: 26px 2px 8px; letter-spacing: -1px; }
-    .lead { color: #CFCBE6; font-size: 17px; margin: 0 2px 20px; max-width: 720px; }
-    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 2px 24px; }
-    .chip { font-size: 13px; font-weight: 600; padding: 7px 13px; border-radius: 999px; background: rgba(75,43,230,.24); border: 1px solid rgba(142,123,255,.45); color: #EDE9FE; }
-    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
-    .card { border-radius: 24px; padding: 20px; background: rgba(22,20,35,.82); border: 1px solid #2D2942; backdrop-filter: blur(16px); }
-    .card h2 { margin: 0 0 4px; font-size: 18px; }
-    .card p { margin: 0 0 14px; font-size: 13px; color: #B8B4D4; }
-    .btn { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; padding: 14px 18px; border-radius: 999px; text-decoration: none; font-weight: 700; font-size: 15px; border: 1px solid transparent; }
-    .btn--primary { background: linear-gradient(90deg, #4B2BE6, #A22BE0 55%, #FF7A45); color: #fff; }
-    .btn--ghost { background: rgba(255,255,255,.05); border-color: #3A3554; color: #F2F0FF; }
-    .meta { margin-top: 10px; font-size: 12px; color: #9D99BC; word-break: break-all; }
-    .info { margin-top: 22px; border-radius: 24px; padding: 22px; background: rgba(22,20,35,.82); border: 1px solid #2D2942; backdrop-filter: blur(16px); }
-    .info h2 { margin: 0 0 12px; font-size: 19px; }
-    .info ul { margin: 0; padding-left: 20px; color: #DDDAF0; font-size: 15px; }
-    .info li { margin-bottom: 8px; }
-    .info .note { margin-top: 14px; font-size: 13px; color: #9D99BC; }
-    footer { text-align: center; margin-top: 26px; font-size: 12px; color: #8E8AB0; }
+    a { color: var(--primary); text-decoration: none; }
+    img { display: block; max-width: 100%; }
+
+    /* фон как в приложении: аврора + гирлянда */
+    .backdrop { position: fixed; inset: 0; z-index: 0; overflow: hidden; background: var(--surface); }
+    .blob { position: absolute; border-radius: 50%; filter: blur(100px); opacity: .32; animation: drift 22s ease-in-out infinite alternate; }
+    .blob--1 { width: 70vmax; height: 70vmax; left: -22vmax; top: -28vmax; background: #4f3aa8; }
+    .blob--2 { width: 64vmax; height: 64vmax; right: -24vmax; top: 4vmax; background: #6f3aa8; animation-delay: -7s; }
+    .blob--3 { width: 72vmax; height: 72vmax; left: -6vmax; bottom: -40vmax; background: #a05a3a; opacity: .3; animation-delay: -14s; }
+    @keyframes drift { from { transform: translate3d(0,0,0) scale(1); } to { transform: translate3d(4vmax,3vmax,0) scale(1.12); } }
+    @media (prefers-reduced-motion: reduce) { .blob { animation: none; } }
+    .garland {
+      position: fixed; top: 0; left: 0; right: 0; height: 26px; z-index: 3; pointer-events: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='26'%3E%3Ccircle cx='12' cy='12' r='2' fill='%23ffffff' fill-opacity='0.8'/%3E%3C/svg%3E");
+      background-size: 44px 26px; background-position: 10px 10px; opacity: .5;
+      animation: garlandShine 9s linear infinite;
+    }
+    @keyframes garlandShine { 0% { filter: hue-rotate(0deg); } 100% { filter: hue-rotate(360deg); } }
+
+    .page { position: relative; z-index: 1; max-width: 1120px; margin: 0 auto; padding: 0 clamp(14px, 4vw, 28px) 0; }
+
+    /* верхняя панель */
+    .topbar {
+      position: sticky; top: 10px; z-index: 20; margin: 18px 0 0;
+      display: flex; align-items: center; gap: 12px;
+      padding: 10px 12px;
+      background: var(--glass-strong); border: 1px solid var(--glass-stroke);
+      border-radius: var(--radius-pill);
+      backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 19px; letter-spacing: -.01em; color: var(--on-surface); white-space: nowrap; }
+    .brand img { width: 36px; height: 36px; border-radius: 12px; }
+    .nav { display: flex; align-items: center; gap: 4px; margin-left: auto; }
+    .nav a { color: var(--on-surface-variant); font-size: 14px; font-weight: 600; padding: 9px 14px; border-radius: var(--radius-pill); transition: background .2s, color .2s; white-space: nowrap; }
+    .nav a:hover { background: rgba(255,255,255,.07); color: var(--on-surface); }
+    .nav a.nav-dl { background: var(--primary); color: var(--on-primary); }
+    .nav a.nav-dl:hover { filter: brightness(1.08); background: var(--primary); color: var(--on-primary); }
+
+    /* hero */
+    .hero { display: grid; grid-template-columns: 1.05fr .95fr; gap: clamp(18px, 3vw, 36px); align-items: center; padding: clamp(26px, 5vw, 56px) 4px clamp(18px, 3vw, 30px); }
+    .badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: 12.5px; font-weight: 700; letter-spacing: .04em;
+      padding: 7px 14px; border-radius: var(--radius-pill);
+      color: #EDE9FE; background: rgba(75, 43, 230, .28); border: 1px solid rgba(142, 123, 255, .5);
+    }
+    h1 { margin: 18px 0 12px; font-size: clamp(32px, 5.4vw, 56px); line-height: 1.04; letter-spacing: -0.025em; font-weight: 800; }
+    h1 .grad { background: linear-gradient(90deg, var(--brand-a), var(--brand-b) 52%, var(--brand-c)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .lead { margin: 0 0 22px; font-size: clamp(15px, 1.8vw, 18px); color: #CFCBE6; max-width: 56ch; }
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+      padding: 13px 22px; border-radius: var(--radius-pill);
+      font-size: 15px; font-weight: 700; border: 1px solid transparent;
+      transition: transform .15s ease, filter .15s ease, background .2s;
+    }
+    .btn:active { transform: scale(.97); }
+    .btn svg { flex: none; }
+    .btn--primary { background: linear-gradient(90deg, var(--brand-a), var(--brand-b) 55%, var(--brand-c)); color: #fff; box-shadow: 0 10px 30px rgba(75, 43, 230, .35); }
+    .btn--primary:hover { filter: brightness(1.08); }
+    .btn--tonal { background: var(--primary-container); color: var(--on-primary-container); }
+    .btn--tonal:hover { filter: brightness(1.12); }
+    .btn--ghost { background: rgba(255,255,255,.05); border-color: var(--outline-variant); color: var(--on-surface); }
+    .btn--ghost:hover { background: rgba(255,255,255,.09); }
+    .meta-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+    .pill { font-size: 12.5px; font-weight: 600; padding: 6px 12px; border-radius: var(--radius-pill); color: #CFC9E8; background: var(--glass); border: 1px solid var(--glass-stroke); }
+    .hero-art { border-radius: var(--radius-card); overflow: hidden; border: 1px solid var(--outline-variant); box-shadow: 0 26px 70px rgba(0,0,0,.5); background: #111019; }
+    .hero-art img { width: 100%; height: auto; }
+
+    /* секции */
+    section { padding: clamp(22px, 4vw, 40px) 4px 0; }
+    .sec-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
+    h2 { margin: 0; font-size: clamp(22px, 3.2vw, 32px); letter-spacing: -.02em; font-weight: 800; }
+    .sec-sub { color: var(--on-surface-variant); font-size: 14px; margin: 6px 0 0; }
+
+    .features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .feature {
+      padding: 20px; border-radius: var(--radius-card);
+      background: var(--glass); border: 1px solid var(--glass-stroke);
+      backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+    }
+    .feature .ic {
+      width: 44px; height: 44px; border-radius: 14px; display: grid; place-items: center;
+      background: var(--primary-container); color: var(--on-primary-container); margin-bottom: 14px;
+    }
+    .feature h3 { margin: 0 0 6px; font-size: 17px; }
+    .feature p { margin: 0; font-size: 14px; color: var(--on-surface-variant); }
+
+    /* скриншоты */
+    .gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .shot { margin: 0; border-radius: 20px; overflow: hidden; border: 1px solid var(--outline-variant); background: #111019; }
+    .shot img { width: 100%; height: auto; }
+    .shot figcaption { padding: 10px 14px; font-size: 13px; color: var(--on-surface-variant); }
+    .gallery--phone { grid-template-columns: repeat(2, 1fr); max-width: 720px; margin: 14px auto 0; }
+
+    /* что нового */
+    .news { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    .news-card { padding: 22px; border-radius: var(--radius-card); background: var(--glass); border: 1px solid var(--glass-stroke); backdrop-filter: blur(16px); }
+    .news-card h3 { margin: 0 0 4px; font-size: 18px; }
+    .news-card .ver { color: var(--primary); font-size: 13px; font-weight: 700; letter-spacing: .03em; text-transform: uppercase; }
+    .news-card ul { margin: 12px 0 0; padding-left: 18px; color: #DDDAF0; font-size: 14px; }
+    .news-card li { margin-bottom: 7px; }
+
+    /* скачать */
+    .downloads { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    .dl-card {
+      padding: 24px; border-radius: var(--radius-card);
+      background: var(--glass-strong); border: 1px solid var(--glass-stroke);
+      backdrop-filter: blur(16px); display: flex; flex-direction: column; gap: 10px;
+    }
+    .dl-card h3 { margin: 0; font-size: 20px; display: flex; align-items: center; gap: 10px; }
+    .dl-card p { margin: 0; color: var(--on-surface-variant); font-size: 14px; }
+    .dl-card .btn { margin-top: 8px; }
+    .dl-meta { font-size: 12px; color: #9D99BC; word-break: break-all; line-height: 1.6; }
+
+    footer { margin-top: clamp(30px, 5vw, 52px); padding: 22px 4px 40px; border-top: 1px solid var(--glass-stroke); display: flex; flex-wrap: wrap; align-items: center; gap: 10px; color: #9D99BC; font-size: 13px; }
+    footer .links { margin-left: auto; display: flex; gap: 16px; }
+    footer a { color: var(--on-surface-variant); }
+    footer a:hover { color: var(--on-surface); }
+
+    /* мобильная версия — тот же дизайн */
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: 1fr; padding-top: 24px; }
+      .hero-art { order: -1; }
+      .features { grid-template-columns: repeat(2, 1fr); }
+      .gallery { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 600px) {
+      .topbar { border-radius: 22px; flex-wrap: wrap; padding: 9px 10px; gap: 8px; }
+      .brand { font-size: 18px; }
+      .nav { margin-left: 0; width: 100%; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }
+      .nav::-webkit-scrollbar { display: none; }
+      .nav a { padding: 8px 12px; font-size: 13px; }
+      .features, .gallery, .news, .downloads { grid-template-columns: 1fr; }
+      .gallery--phone { grid-template-columns: repeat(2, 1fr); }
+      .actions .btn { flex: 1 1 auto; }
+      footer .links { margin-left: 0; width: 100%; }
+    }
   </style>
 </head>
 <body>
-  <div class="bg"><span class="b1"></span><span class="b2"></span><span class="b3"></span></div>
-  <div class="wrap">
-    <header>
-      <img src="assets/icon.png" alt="OpenMarket">
-      <div class="name">OpenMarket</div>
-      <div class="ver">Android 5.80 · Windows 2.4.8</div>
+  <div class="backdrop" aria-hidden="true">
+    <span class="blob blob--1"></span>
+    <span class="blob blob--2"></span>
+    <span class="blob blob--3"></span>
+  </div>
+  <div class="garland" aria-hidden="true"></div>
+
+  <div class="page">
+    <header class="topbar">
+      <a class="brand" href="#top"><img src="assets/icon.png" alt="">OpenMarket</a>
+      <nav class="nav">
+        <a href="#features">Возможности</a>
+        <a href="#screens">Скриншоты</a>
+        <a href="#news">Что нового</a>
+        <a href="#download">Скачать</a>
+        <a class="nav-dl" href="#download">Скачать бесплатно</a>
+      </nav>
     </header>
 
-    <div class="hero">
-      <img src="assets/cover-2.4.8.jpg" alt="Обложка обновления OpenMarket: ПК 2.4.8">
-    </div>
+    <main id="top">
+      <section class="hero" style="padding-top:clamp(26px,5vw,56px)">
+        <div>
+          <span class="badge">ОБНОВЛЕНИЕ 2.4.8 · ANDROID 5.80</span>
+          <h1>Приложения и игры<br><span class="grad">в одном месте</span></h1>
+          <p class="lead">OpenMarket — лёгкий магазин приложений для Android и Windows. Каталог, друзья и чаты, OpenForum, события и мини-игры — в едином дизайне Material 3 с матовым стеклом.</p>
+          <div class="actions">
+            <a class="btn btn--primary" href="assets/openmarket-5.80.apk" download>
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 20h14"/></svg>
+              Скачать для Android
+            </a>
+            <a class="btn btn--tonal" href="https://github.com/CodeXyLabs/OpenMarketSite/releases/download/windows-native-2.4.8/OpenMarket-Windows-Native-2.4.8-Setup.exe" download>
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>
+              Скачать для Windows
+            </a>
+          </div>
+          <div class="meta-row">
+            <span class="pill">Android 5.80</span>
+            <span class="pill">Windows 2.4.8</span>
+            <span class="pill">Material 3</span>
+            <span class="pill">Без рекламы</span>
+          </div>
+        </div>
+        <div class="hero-art">
+          <img src="assets/cover-2.4.8.jpg" alt="OpenMarket — обновление 2.4.8">
+        </div>
+      </section>
 
-    <h1>Обновление 2.4.8 для Windows</h1>
-    <p class="lead">В профиле и на форуме теперь видны градиентные никнеймы, подтверждённые аккаунты, бейджи и аватарки. Друзья и переписка на ПК снова отображаются. Каталог переехал в само приложение — на сайте остались только скачивание и информация.</p>
-    <div class="chips">
-      <span class="chip">ПК 2.4.8</span>
-      <span class="chip">Android 5.80</span>
-      <span class="chip">Material 3</span>
-      <span class="chip">Kotlin Compose Desktop</span>
-    </div>
+      <section id="features">
+        <div class="sec-head">
+          <div>
+            <h2>Что внутри</h2>
+            <p class="sec-sub">Всё нужное — в одном приложении, на телефоне и на ПК.</p>
+          </div>
+        </div>
+        <div class="features">
+          <div class="feature">
+            <div class="ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg></div>
+            <h3>Каталог приложений</h3>
+            <p>Поиск, категории, подборки и обновления. Устанавливайте APK и программы для Windows в пару касаний.</p>
+          </div>
+          <div class="feature">
+            <div class="ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-5.3A8 8 0 1 1 21 12Z"/></svg></div>
+            <h3>Друзья и чаты</h3>
+            <p>Заявки в друзья, переписка, стикеры, голосовые сообщения, серия общения и питомец Серийчик.</p>
+          </div>
+          <div class="feature">
+            <div class="ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H8l-4 4V5Z"/><path d="M8 9h8M8 12.5h5"/></svg></div>
+            <h3>OpenForum</h3>
+            <p>Обсуждения, темы и ответы. Градиентные никнеймы, подтверждённые аккаунты, бейджи и аватарки.</p>
+          </div>
+          <div class="feature">
+            <div class="ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 14.8 8.6 21 9.5l-4.5 4.4 1 6.1L12 17.1 6.5 20l1-6.1L3 9.5l6.2-.9Z"/></svg></div>
+            <h3>События и мини-игры</h3>
+            <p>Сезонные мероприятия, квизы и игры прямо в приложении — с наградами и бейджами.</p>
+          </div>
+          <div class="feature">
+            <div class="ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+            <h3>Автообновления</h3>
+            <p>Приложение само проверяет новые версии и показывает их в разделе «Загрузки».</p>
+          </div>
+          <div class="feature">
+            <div class="ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 5 3.4 8 8 9 4.6-1 8-4 8-9V6Z"/><path d="m9 12 2 2 4-4"/></svg></div>
+            <h3>Аккаунт и роли</h3>
+            <p>Единый аккаунт для Android и Windows, бейджи, подтверждение, оформление ника и аватар.</p>
+          </div>
+        </div>
+      </section>
 
-    <div class="cards">
-      <div class="card">
-        <h2>Android</h2>
-        <p>Приложение OpenMarket для Android: каталог приложений и игр, обновления, друзья и чаты.</p>
-        <a class="btn btn--primary" href="assets/openmarket-5.80.apk" download>Скачать APK</a>
-        <div class="meta">Версия 5.80 · сборка 331 · 6 493 669 Б</div>
-      </div>
-      <div class="card">
-        <h2>Windows</h2>
-        <p>Нативная версия для ПК (Kotlin Compose Desktop): тот же каталог и те же аккаунты.</p>
-        <a class="btn btn--primary" href="https://github.com/CodeXyLabs/OpenMarketSite/releases/download/windows-native-2.4.8/OpenMarket-Windows-Native-2.4.8-Setup.exe" download>Скачать установщик</a>
-        <div class="meta">Версия 2.4.8 · OpenMarket-Windows-Native-2.4.8-Setup.exe</div>
-      </div>
-    </div>
+      <section id="screens">
+        <div class="sec-head">
+          <div>
+            <h2>Скриншоты</h2>
+            <p class="sec-sub">Тот же дизайн на компьютере и на телефоне.</p>
+          </div>
+        </div>
+        <div class="gallery">
+          <figure class="shot"><img src="assets/shot-pc-profile.png" alt="Профиль в OpenMarket для Windows" loading="lazy"><figcaption>Windows · Профиль: градиентный ник, подтверждение, бейдж и аватар</figcaption></figure>
+          <figure class="shot"><img src="assets/shot-pc-friends.png" alt="Друзья в OpenMarket для Windows" loading="lazy"><figcaption>Windows · Друзья и чаты</figcaption></figure>
+          <figure class="shot"><img src="assets/shot-pc-forum.png" alt="OpenForum в OpenMarket для Windows" loading="lazy"><figcaption>Windows · OpenForum</figcaption></figure>
+        </div>
+        <div class="gallery gallery--phone">
+          <figure class="shot"><img src="assets/shot-home.png" alt="Главная OpenMarket для Android" loading="lazy"><figcaption>Android · Каталог</figcaption></figure>
+          <figure class="shot"><img src="assets/shot-settings.png" alt="Настройки OpenMarket для Android" loading="lazy"><figcaption>Android · Оформление и настройки</figcaption></figure>
+        </div>
+      </section>
 
-    <div class="info">
-      <h2>Что нового в 2.4.8</h2>
-      <ul>
-        <li>Градиентные никнеймы, синий значок подтверждения, бейдж и аватарка отображаются в профиле и в OpenForum (посты и ответы).</li>
-        <li>Исправлено отображение друзей и переписки на ПК.</li>
-        <li>Обложка обновления публикуется на сайте после каждого релиза.</li>
-      </ul>
-      <div class="note">После установки приложение само проверяет обновления и показывает новую версию в разделе «Загрузки».</div>
-    </div>
+      <section id="news">
+        <div class="sec-head">
+          <div>
+            <h2>Что нового</h2>
+            <p class="sec-sub">Последние обновления для Windows и Android.</p>
+          </div>
+        </div>
+        <div class="news">
+          <div class="news-card">
+            <div class="ver">Windows · 2.4.8</div>
+            <h3>Профиль и форум</h3>
+            <ul>
+              <li>Градиентные никнеймы, синий значок подтверждения, бейдж и аватарка в профиле и OpenForum.</li>
+              <li>Исправлено отображение друзей и переписки на ПК.</li>
+              <li>Обложка обновления публикуется на сайте после каждого релиза.</li>
+            </ul>
+          </div>
+          <div class="news-card">
+            <div class="ver">Android · 5.80</div>
+            <h3>Material Expressive</h3>
+            <ul>
+              <li>Morph-чипы, пружинные анимации нажатий и анимированный фон.</li>
+              <li>Шапка с приветствием сворачивается при прокрутке.</li>
+              <li>Группа кнопок с плавающим индикатором и morph-лоадер.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
 
-    <footer>OpenMarket · CodeXy Labs</footer>
+      <section id="download">
+        <div class="sec-head">
+          <div>
+            <h2>Скачать</h2>
+            <p class="sec-sub">Выберите устройство — всё бесплатно.</p>
+          </div>
+        </div>
+        <div class="downloads">
+          <div class="dl-card">
+            <h3>
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="3"/><path d="M11 18h2"/></svg>
+              OpenMarket для Android
+            </h3>
+            <p>Версия 5.80 · сборка 331 · APK</p>
+            <a class="btn btn--primary" href="assets/openmarket-5.80.apk" download>Скачать APK</a>
+            <div class="dl-meta">6 493 669 Б · SHA-256 FF13F665F0CD2296DE28DFB38C19B3027F11ACE2D1BB844C34940A6AFFF90016</div>
+          </div>
+          <div class="dl-card">
+            <h3>
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>
+              OpenMarket для Windows
+            </h3>
+            <p>Версия 2.4.8 · установщик (Compose Desktop)</p>
+            <a class="btn btn--primary" href="https://github.com/CodeXyLabs/OpenMarketSite/releases/download/windows-native-2.4.8/OpenMarket-Windows-Native-2.4.8-Setup.exe" download>Скачать установщик</a>
+            <div class="dl-meta">96 320 919 Б · SHA-256 43A4A0F219AB90F3DB21030E3BC0E4A8D2C1D1ACE947B4A5FB479F3ED9FF5970</div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <span>© OpenMarket · CodeXy Labs</span>
+      <span class="links">
+        <a href="https://github.com/CodeXyLabs/OpenMarket" target="_blank" rel="noopener">GitHub</a>
+        <a href="#top">Наверх</a>
+      </span>
+    </footer>
   </div>
 </body>
 </html>
