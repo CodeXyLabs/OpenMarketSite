@@ -339,5 +339,63 @@
       </span>
     </footer>
   </div>
+  <script>
+    (function () {
+      var params = new URLSearchParams(location.search);
+      var appId = params.get('app');
+      if (!appId) return;
+      var ua = navigator.userAgent || '';
+      var isAndroid = /Android/i.test(ua);
+      var isChromium = /Chrome|CriOS|YaBrowser/i.test(ua);
+      var deep = (isAndroid && isChromium)
+        ? 'intent://app/' + encodeURIComponent(appId) + '#Intent;scheme=openmarket;package=com.codexy.openmarket;end'
+        : 'openmarket://app/' + encodeURIComponent(appId);
+      var key = 'om_deeplink_' + appId;
+      var tried = false;
+      try { tried = sessionStorage.getItem(key) === '1'; } catch (e) {}
+
+      var overlay = document.createElement('div');
+      overlay.id = 'omDeepLink';
+      overlay.style.cssText = 'position:fixed;inset:0;z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:24px;text-align:center;background:#08080B;color:#F3F0F7;font-family:"Segoe UI",Roboto,system-ui,sans-serif';
+      overlay.innerHTML =
+        '<div style="width:76px;height:76px;border-radius:22px;background:#4B2BE6;display:flex;align-items:center;justify-content:center;box-shadow:0 12px 40px rgba(75,43,230,.45)">' +
+        '<img src="assets/icon.png" alt="OpenMarket" style="width:52px;height:52px"></div>' +
+        '<div id="omDeepTitle" style="font-size:21px;font-weight:700">Открываем в OpenMarket…</div>' +
+        '<div id="omDeepNote" style="font-size:14px;color:#A9A4B8;max-width:340px;line-height:1.5">Переходим к приложению. Если оно не открылось, нажмите кнопку ниже.</div>' +
+        '<button id="omDeepRetry" type="button" style="display:none;border:0;border-radius:999px;padding:13px 26px;background:#4B2BE6;color:#fff;font-size:15px;font-weight:600;cursor:pointer">Открыть в OpenMarket</button>' +
+        '<a id="omDeepDownload" href="assets/openmarket-5.82.apk" download style="display:none;color:#C9B6FF;font-size:14px;text-decoration:underline">Скачать OpenMarket</a>' +
+        '<button id="omDeepSite" type="button" style="display:none;border:0;background:none;color:#A9A4B8;font-size:13px;text-decoration:underline;cursor:pointer">Остаться на сайте</button>';
+      document.body.appendChild(overlay);
+
+      var note = document.getElementById('omDeepNote');
+      var retry = document.getElementById('omDeepRetry');
+      var dl = document.getElementById('omDeepDownload');
+      var stay = document.getElementById('omDeepSite');
+      var title = document.getElementById('omDeepTitle');
+      var fallbackShown = false;
+
+      function showFallback() {
+        if (fallbackShown) return;
+        fallbackShown = true;
+        title.textContent = 'OpenMarket не открылся';
+        note.textContent = 'Возможно, приложение не установлено или браузер заблокировал переход. Нажмите «Открыть в OpenMarket» или скачайте магазин.';
+        retry.style.display = 'inline-block';
+        dl.style.display = 'inline-block';
+        stay.style.display = 'inline-block';
+      }
+      function tryOpen() { location.href = deep; }
+
+      retry.addEventListener('click', tryOpen);
+      stay.addEventListener('click', function () { overlay.remove(); });
+      document.addEventListener('visibilitychange', function () {
+        if (document.visibilityState === 'visible') showFallback();
+      });
+
+      if (tried) { showFallback(); return; }
+      try { sessionStorage.setItem(key, '1'); } catch (e) {}
+      setTimeout(showFallback, 1500);
+      tryOpen();
+    })();
+  </script>
 </body>
 </html>
