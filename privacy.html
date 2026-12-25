@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Политика конфиденциальности — OpenMarket</title>
+  <meta name="description" content="Политика конфиденциальности OpenMarket: мы не передаём данные третьим лицам, не показываем рекламу и защищаем ваши данные.">
+  <meta name="theme-color" content="#08080B">
+  <link rel="icon" type="image/png" href="assets/icon.png">
+  <style>
+    :root {
+      color-scheme: dark;
+      --primary: #C9B6FF;
+      --on-primary: #22124A;
+      --primary-container: #3B2C6E;
+      --on-primary-container: #E9DEFF;
+      --surface: #08080B;
+      --on-surface: #F3F0F7;
+      --on-surface-variant: #A9A4B8;
+      --glass: rgba(22, 22, 28, .62);
+      --glass-strong: rgba(22, 22, 28, .82);
+      --glass-stroke: rgba(255, 255, 255, .09);
+      --radius-card: 24px;
+      --radius-pill: 999px;
+      --brand-a: #4B2BE6;
+      --brand-b: #A22BE0;
+      --brand-c: #FF7A45;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      background: var(--surface);
+      color: var(--on-surface);
+      font-family: "Segoe UI", Roboto, system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+      line-height: 1.6;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(680px 420px at 12% -8%, rgba(75, 43, 230, .35), transparent 65%),
+        radial-gradient(560px 360px at 96% 4%, rgba(162, 43, 224, .26), transparent 65%),
+        radial-gradient(520px 420px at 50% 110%, rgba(255, 122, 69, .12), transparent 70%);
+      z-index: -1;
+    }
+    a { color: var(--primary); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .wrap { max-width: 880px; margin: 0 auto; padding: 24px 16px 48px; }
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 26px;
+    }
+    .brand { display: inline-flex; align-items: center; gap: 10px; color: var(--on-surface); font-weight: 700; font-size: 18px; }
+    .brand img { width: 34px; height: 34px; border-radius: 10px; }
+    .back {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 16px;
+      border-radius: var(--radius-pill);
+      background: var(--glass);
+      border: 1px solid var(--glass-stroke);
+      color: var(--on-surface);
+      font-size: 14px;
+      backdrop-filter: blur(16px);
+    }
+    .back:hover { text-decoration: none; border-color: rgba(201, 182, 255, .45); }
+    .hero {
+      padding: 28px 24px;
+      border-radius: var(--radius-card);
+      background: linear-gradient(150deg, rgba(75, 43, 230, .28), rgba(162, 43, 224, .14) 55%, rgba(255, 122, 69, .10));
+      border: 1px solid var(--glass-stroke);
+      margin-bottom: 18px;
+    }
+    .badge {
+      display: inline-block;
+      padding: 5px 12px;
+      border-radius: var(--radius-pill);
+      background: rgba(201, 182, 255, .14);
+      color: var(--primary);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+    h1 { margin: 0 0 10px; font-size: clamp(28px, 5vw, 40px); line-height: 1.15; }
+    .lead { margin: 0; color: var(--on-surface-variant); font-size: 16px; max-width: 640px; }
+    .promises {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+      margin: 0 0 18px;
+      padding: 0;
+      list-style: none;
+    }
+    .promises li {
+      padding: 16px;
+      border-radius: 20px;
+      background: var(--glass);
+      border: 1px solid var(--glass-stroke);
+      font-size: 14px;
+    }
+    .promises strong { display: block; margin-bottom: 4px; font-size: 15px; }
+    .promises span { color: var(--on-surface-variant); }
+    .card {
+      padding: 24px;
+      border-radius: var(--radius-card);
+      background: var(--glass);
+      border: 1px solid var(--glass-stroke);
+      backdrop-filter: blur(16px);
+    }
+    section { padding: 18px 0; border-bottom: 1px solid rgba(255, 255, 255, .06); }
+    section:last-of-type { border-bottom: 0; padding-bottom: 4px; }
+    h2 { margin: 0 0 8px; font-size: 20px; line-height: 1.3; }
+    p { margin: 0 0 10px; color: var(--on-surface-variant); }
+    p:last-child { margin-bottom: 0; }
+    ul { margin: 8px 0 10px; padding-left: 20px; color: var(--on-surface-variant); }
+    li { margin-bottom: 6px; }
+    li strong { color: var(--on-surface); font-weight: 600; }
+    .note {
+      margin-top: 18px;
+      padding: 16px 18px;
+      border-radius: 18px;
+      background: rgba(201, 182, 255, .08);
+      border: 1px solid rgba(201, 182, 255, .22);
+      color: var(--on-surface-variant);
+      font-size: 14px;
+    }
+    footer {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 26px;
+      color: var(--on-surface-variant);
+      font-size: 13px;
+    }
+    footer .links { display: flex; flex-wrap: wrap; gap: 16px; }
+    @media (max-width: 560px) {
+      .hero { padding: 22px 18px; }
+      .card { padding: 18px; }
+      .back { padding: 8px 12px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <a class="brand" href="index.html"><img src="assets/icon.png" alt="">OpenMarket</a>
+      <a class="back" href="index.html">← На главную</a>
+    </header>
+
+    <div class="hero">
+      <span class="badge">Редакция от 25 декабря 2026 г.</span>
+      <h1>Политика конфиденциальности</h1>
+      <p class="lead">OpenMarket (CodeXy Labs) уважает вашу конфиденциальность и заботится о безопасности данных. Ниже — какие данные используются, зачем и как мы их защищаем.</p>
+    </div>
+
+    <ul class="promises">
+      <li><strong>Не передаём третьим лицам</strong><span>Не продаём, не сдаём в аренду и не делимся вашими данными.</span></li>
+      <li><strong>Без рекламы и трекеров</strong><span>В приложении нет рекламных сетей и аналитических SDK.</span></li>
+      <li><strong>Только нужные разрешения</strong><span>Интернет, уведомления и микрофон для голосовых сообщений.</span></li>
+      <li><strong>Защита данных</strong><span>HTTPS при обмене, пароли — только в виде хеша с солью.</span></li>
+    </ul>
+
+    <div class="card">
+      <section>
+        <h2>1. Что мы собираем</h2>
+        <ul>
+          <li><strong>Данные аккаунта:</strong> адрес электронной почты и хеш пароля с солью — сам пароль не хранится и не передаётся.</li>
+          <li><strong>Данные профиля:</strong> никнейм, аватар, обложка, рамка, бейджи, видео-аватар и видео-фон, если вы их добавили.</li>
+          <li><strong>Контент, который вы создаёте:</strong> отзывы, оценки, темы и сообщения OpenForum, жалобы, заявки в друзья и переписка, результаты мини-игр и мероприятий.</li>
+          <li><strong>Технические данные:</strong> версия приложения и время последней активности — чтобы доставлять обновления и поддерживать работу сервиса.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>2. Как мы используем данные</h2>
+        <p>Только для работы OpenMarket: вход в аккаунт, синхронизация профиля и каталога, уведомления и обновления, друзья, чаты, OpenForum, мероприятия, модерация и защита от нарушений. Мы не используем ваши данные для рекламы и не создаём рекламные профили.</p>
+      </section>
+
+      <section>
+        <h2>3. Мы не передаём данные другим людям</h2>
+        <p>Мы не продаём, не сдаём в аренду и не передаём ваши персональные данные третьим лицам. В приложении нет рекламных сетей, аналитических трекеров и сторонних сборщиков данных. Данные хранятся в защищённом облачном хранилище сервиса с ограниченным доступом, а обмен идёт по защищённому соединению HTTPS.</p>
+      </section>
+
+      <section>
+        <h2>4. Кто что видит</h2>
+        <p>Другим пользователям видны данные вашего профиля (никнейм, аватар, обложка, рамка, бейджи) и материалы, которые вы публикуете: отзывы, темы и сообщения на форуме. Личные сообщения и заявки в друзья доступны только участникам переписки. Адрес почты нужен для входа; мы не публикуем его в открытом доступе.</p>
+      </section>
+
+      <section>
+        <h2>5. Локальные данные и разрешения</h2>
+        <p>Настройки оформления, кэш изображений и видео, история загрузок хранятся только на вашем устройстве. Приложение запрашивает только необходимые разрешения: интернет, уведомления и микрофон для голосовых сообщений. Доступ к файлам открывается только тогда, когда вы сами выбираете APK, изображение или видео. Проверка APK на безопасность выполняется локально.</p>
+      </section>
+
+      <section>
+        <h2>6. Безопасность</h2>
+        <p>Пароли хранятся только в виде необратимого хеша с солью, соединение защищено HTTPS, доступ к серверным файлам ограничен, публикуемые приложения проходят автоматическую проверку. Мы никогда не запрашиваем пароль в чатах и не передаём его третьим лицам.</p>
+      </section>
+
+      <section>
+        <h2>7. Ваши права</h2>
+        <p>Вы можете изменить данные профиля в разделе «Профиль», а также запросить удаление аккаунта и связанных данных, связавшись с администрацией через OpenForum. Разрешения приложения можно в любой момент отозвать в настройках устройства.</p>
+      </section>
+
+      <section>
+        <h2>8. Внешние ссылки и изменения</h2>
+        <p>При переходе по внешним ссылкам (VirusTotal, Google Play Protect и другие внешние сайты) действуют политики конфиденциальности этих сервисов. Мы можем обновлять политику: актуальная версия всегда доступна в приложении и на сайте OpenMarket.</p>
+      </section>
+
+      <div class="note">Та же политика доступна в приложении: «Настройки» → «Прочее» → «Политика конфиденциальности».</div>
+    </div>
+
+    <footer>
+      <span>© OpenMarket · CodeXy Labs</span>
+      <span class="links">
+        <a href="index.html">Главная</a>
+      </span>
+    </footer>
+  </div>
+</body>
+</html>
